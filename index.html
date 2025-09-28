@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R.GIS</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</head>
+<body>
+    <div id="map"></div>
+    
+    <div id="menu-button" class="menu-button">
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+    </div>
+
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            R.GIS
+            <span id="close-sidebar" class="close">&times;</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item">
+                <label for="transport-select">Тип транспорта</label>
+                <select id="transport-select">
+                    <option value="car">Авто</option>
+                    <option value="foot">Пешком</option>
+                    <option value="bus">Автобус</option>
+                </select>
+            </li>
+            <li><button class="sidebar-btn" id="build-route">Построить маршрут</button></li>
+            <li><button class="sidebar-btn" id="clear-route">Очистить маршрут</button></li>
+            <li><button class="sidebar-btn" id="buses">Автобусы</button></li>
+        </ul>
+    </div>
+
+    <div id="buses-menu" class="buses-menu hidden">
+        <div class="buses-header">Автобусы</div>
+        <ul id="buses-list" class="buses-list"></ul>
+        <button id="close-buses" class="close-btn">Закрыть</button>
+    </div>
+
+    <div id="bus-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-modal" class="close">&times;</span>
+            <h2 id="bus-title"></h2>
+            <img id="bus-image" class="bus-image" src="" alt="Bus Image">
+            <p id="bus-info"></p>
+            <ul id="bus-stops"></ul>
+        </div>
+    </div>
+
+    <div id="point-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-point-modal" class="close">&times;</span>
+            <h2 id="point-title"></h2>
+            <p id="point-desc"></p>
+            <div id="point-gallery" class="gallery"></div>
+        </div>
+    </div>
+</body>
+</html>
